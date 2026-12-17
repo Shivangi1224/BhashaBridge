@@ -25,6 +25,8 @@ export function useLandingLenis(enabled = true): void {
 
     const lenis = new Lenis({
       autoRaf: false,
+      smoothWheel: true,
+      lerp: 0.1,
     });
 
     lenis.on("scroll", ScrollTrigger.update);
@@ -35,6 +37,9 @@ export function useLandingLenis(enabled = true): void {
 
     gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
+
+    // Ensure ScrollTrigger recalculates after Lenis attaches.
+    ScrollTrigger.refresh();
 
     return () => {
       gsap.ticker.remove(updateLenis);

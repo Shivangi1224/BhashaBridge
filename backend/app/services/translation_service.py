@@ -1,4 +1,8 @@
+from concurrent.futures import ThreadPoolExecutor
+import json
 import logging
+from pathlib import Path
+from threading import Lock
 from typing import Any
 
 import httpx
@@ -6,9 +10,39 @@ import httpx
 logger = logging.getLogger(__name__)
 
 _MARATHI_MARKERS = ("साठी", "आहे", "हवी", "हवे", "शेतकरी", "योजना", "माझ्या", "मला")
-_TRANSLATION_CACHE: dict[tuple[str, str], str] = {}
-_BATCH_SEP = "\n###\n"
-_TRANSLATE_ENDPOINT = "https://translate.googleapis.com/translate_a/single"
+_CACHE_PATH = Path(__file__).resolve().parents[2] / "data" / "translation_cache.json"
+_CACHE_LOCK = Lock()
+_TRANSLATION_CACHE: dict[str, str] = {}
+
+
+def _load_cache() -> None:
+    if _CACHE_PATH.is_file():
+        try:
+            data = json.loads(_CACHE_PATH.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                _TRANSLATION_CACHE.update(
+                    {str(k): str(v) for k, v in data.items() if isinstance(v, str)}
+                )
+        except Exception as exc:
+            logger.debug("Could not load translation cache: %s", type(exc).__name__)
+
+
+def _save_cache() -> None:
+    try:
+        _CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        _CACHE_PATH.write_text(
+            json.dumps(_TRANSLATION_CACHE, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    except Exception as exc:
+        logger.debug("Could not persist translation cache: %s", type(exc).__name__)
+
+
+_load_cache()
+
+
+def _cache_key(text: str, target_lang: str) -> str:
+    return f"{target_lang}::{text.strip()}"
 
 
 def detect_query_language(query: str, explicit_language: str | None) -> str:
@@ -44,55 +78,91 @@ def detect_query_language(query: str, explicit_language: str | None) -> str:
     return "en"
 
 
+def _translate_single_upstream(cleaned: str, target_lang: str) -> str | None:
+    """Try MyMemory first (<=450 chars), then Google GTX fallback."""
+    if len(cleaned) <= 450:
+        try:
+            r = httpx.get(
+                "https://api.mymemory.translated.net/get",
+                params={"q": cleaned, "langpair": f"en|{target_lang}"},
+                timeout=8.0,
+            )
+            if r.status_code == 200:
+                data = r.json()
+                translated = (data.get("responseData") or {}).get("translatedText")
+                if (
+                    isinstance(translated, str)
+                    and translated.strip()
+                    and "MYMEMORY WARNING" not in translated.upper()
+                ):
+                    return translated.strip()
+        except Exception:
+            pass
+
+    try:
+        r2 = httpx.post(
+            "https://translate.googleapis.com/translate_a/single",
+            params={"client": "gtx", "sl": "en", "tl": target_lang, "dt": "t"},
+            data={"q": cleaned},
+            timeout=8.0,
+        )
+        if r2.status_code == 200:
+            payload = r2.json()
+            out = "".join(
+                seg[0] for seg in payload[0] if isinstance(seg, list) and seg and seg[0]
+            ).strip()
+            if out:
+                return out
+    except Exception:
+        pass
+
+    return None
+
+
 def translate_many(texts: list[str], target_lang: str) -> dict[str, str]:
     """
-    Batch-translate unique strings in a single upstream call, using an in-memory
-    cache and safe English fallback on network/rate-limit errors.
+    Translate unique strings into `target_lang` using persistent cache +
+    concurrent upstream calls, with safe English fallback.
     """
     result: dict[str, str] = {}
     if not texts or not target_lang or target_lang == "en":
         return {t: t for t in texts}
 
     missing: list[str] = []
-    for raw in texts:
-        cleaned = raw.strip()
-        if not cleaned:
-            result[raw] = raw
-            continue
-        cached = _TRANSLATION_CACHE.get((cleaned, target_lang))
-        if cached is not None:
-            result[raw] = cached
-        elif raw not in missing:
-            missing.append(raw)
+    with _CACHE_LOCK:
+        for raw in texts:
+            cleaned = raw.strip()
+            if not cleaned:
+                result[raw] = raw
+                continue
+            cached = _TRANSLATION_CACHE.get(_cache_key(cleaned, target_lang))
+            if cached is not None:
+                result[raw] = cached
+            elif raw not in missing:
+                missing.append(raw)
 
     if not missing:
         return result
 
-    try:
-        joined = _BATCH_SEP.join(m.strip() for m in missing)
-        response = httpx.post(
-            _TRANSLATE_ENDPOINT,
-            params={"client": "gtx", "sl": "en", "tl": target_lang, "dt": "t"},
-            data={"q": joined},
-            timeout=10.0,
-        )
-        if response.status_code == 200:
-            payload = response.json()
-            translated_joined = "".join(
-                seg[0] for seg in payload[0] if isinstance(seg, list) and seg and seg[0]
-            )
-            parts = [p.strip() for p in translated_joined.split("###")]
-            if len(parts) == len(missing):
-                for orig, trans in zip(missing, parts):
-                    final_text = trans or orig
-                    _TRANSLATION_CACHE[(orig.strip(), target_lang)] = final_text
-                    result[orig] = final_text
-                return result
-    except Exception as exc:
-        logger.debug("Batch translation fallback (%s): %s", target_lang, type(exc).__name__)
+    newly_translated: dict[str, str] = {}
 
-    for orig in missing:
-        result[orig] = orig
+    def _worker(raw_text: str) -> tuple[str, str | None]:
+        return raw_text, _translate_single_upstream(raw_text.strip(), target_lang)
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for raw_text, translated in pool.map(_worker, missing):
+            if translated:
+                newly_translated[raw_text] = translated
+                result[raw_text] = translated
+            else:
+                result[raw_text] = raw_text
+
+    if newly_translated:
+        with _CACHE_LOCK:
+            for raw_text, translated in newly_translated.items():
+                _TRANSLATION_CACHE[_cache_key(raw_text, target_lang)] = translated
+            _save_cache()
+
     return result
 
 

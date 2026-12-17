@@ -27,6 +27,13 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 
   body {
@@ -35,6 +42,8 @@
     background-color: var(--color-surface);
     color: var(--color-text-primary);
     line-height: 1.6;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   h1, h2, h3, h4 {

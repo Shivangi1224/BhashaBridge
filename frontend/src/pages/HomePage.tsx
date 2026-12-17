@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { ScrollTrigger } from "../animations/gsap/gsapSetup";
 import { useLandingLenis } from "../animations/scroll/useLandingLenis";
 import { CategorySection } from "../components/home/CategorySection";
 import { FiveThreadsStory } from "../components/home/FiveThreadsStory";
@@ -18,6 +20,15 @@ export function HomePage() {
     error: schemesError,
     refetch: refetchSchemes,
   } = useSchemes({ page: 1, pageSize: 6 });
+
+  useEffect(() => {
+    if (!schemesLoading) {
+      const rafId = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+      return () => cancelAnimationFrame(rafId);
+    }
+  }, [schemesLoading]);
 
   const schemeItems = (schemesData?.items ?? []).map((scheme) => ({
     id: scheme.id,

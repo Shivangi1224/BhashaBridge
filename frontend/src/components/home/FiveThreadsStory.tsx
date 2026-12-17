@@ -34,10 +34,12 @@ export function FiveThreadsStory() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top top",
-            end: "+=1100",
+            start: "top 68px",
+            end: "+=900",
             pin: true,
-            scrub: 0.8,
+            pinSpacing: true,
+            scrub: true,
+            fastScrollEnd: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
@@ -89,7 +91,7 @@ export function FiveThreadsStory() {
     <section
       ref={sectionRef}
       aria-labelledby="many-languages-heading"
-      className="relative overflow-hidden border-y border-border-subtle bg-navy-deep py-16 text-surface sm:py-24"
+      className="relative overflow-x-clip border-y border-border-subtle bg-navy-deep py-14 text-surface sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
