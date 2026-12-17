@@ -6,6 +6,7 @@ import { SearchBar } from "../components/search/SearchBar";
 import { SearchFilters } from "../components/search/SearchFilters";
 import { EmptyState } from "../components/ui/EmptyState";
 import { useSemanticSearch } from "../hooks/useSemanticSearch";
+import { detectInputLanguage } from "../utils/languages";
 
 const EXAMPLE_QUERIES = [
   { label: "किसानों के लिए आर्थिक सहायता", lang: "hi" },
@@ -18,7 +19,8 @@ export function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const activeQuery = searchParams.get("q") ?? "";
-  const activeLanguage = searchParams.get("lang") || null;
+  const activeLanguage =
+    searchParams.get("lang") || detectInputLanguage(activeQuery);
   const parsedLimit = Number(searchParams.get("limit") ?? "10");
   const activeLimit =
     Number.isInteger(parsedLimit) && parsedLimit >= 1 && parsedLimit <= 50

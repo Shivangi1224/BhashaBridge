@@ -44,7 +44,7 @@ export function LanguageSelector({ value, onChange }: LanguageSelectorProps) {
           </DropdownMenuTrigger>
         </TooltipTrigger>
         <TooltipContent>
-          Search query language (UI remains in English)
+          Search query &amp; results language
         </TooltipContent>
       </Tooltip>
 

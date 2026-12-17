@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { detectInputLanguage } from "../../utils/languages";
 import { LanguageSelector } from "./LanguageSelector";
 
 interface SearchBarProps {
@@ -21,6 +22,30 @@ export function SearchBar({
   placeholder = "Search schemes in English, हिन्दी, मराठी, বাংলা, தமிழ்...",
 }: SearchBarProps) {
   const [validationError, setValidationError] = useState<string | null>(null);
+  const manualSelectionRef = useRef(false);
+
+  function handleQueryInput(nextValue: string) {
+    onQueryChange(nextValue);
+    if (validationError) setValidationError(null);
+
+    if (!nextValue.trim()) {
+      manualSelectionRef.current = false;
+      onLanguageChange(null);
+      return;
+    }
+
+    if (!manualSelectionRef.current) {
+      const detected = detectInputLanguage(nextValue);
+      if (detected !== language) {
+        onLanguageChange(detected);
+      }
+    }
+  }
+
+  function handleManualLanguageChange(nextLang: string | null) {
+    manualSelectionRef.current = nextLang !== null;
+    onLanguageChange(nextLang);
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,7 +59,9 @@ export function SearchBar({
       return;
     }
     setValidationError(null);
-    onSubmit(trimmed, language);
+    const resolvedLanguage =
+      manualSelectionRef.current ? language : (detectInputLanguage(trimmed) ?? language);
+    onSubmit(trimmed, resolvedLanguage);
   }
 
   return (
@@ -48,10 +75,7 @@ export function SearchBar({
             id="bhashabridge-search-input"
             type="search"
             value={query}
-            onChange={(e) => {
-              onQueryChange(e.target.value);
-              if (validationError) setValidationError(null);
-            }}
+            onChange={(e) => handleQueryInput(e.target.value)}
             placeholder={placeholder}
             maxLength={1000}
             className="h-11 w-full rounded-xl border border-border-subtle bg-surface px-4 text-sm text-text-primary placeholder:text-text-secondary focus:border-navy-primary focus:outline-none focus:ring-2 focus:ring-navy-primary/20 sm:text-base"
@@ -59,7 +83,7 @@ export function SearchBar({
         </div>
 
         <div className="flex items-stretch gap-2">
-          <LanguageSelector value={language} onChange={onLanguageChange} />
+          <LanguageSelector value={language} onChange={handleManualLanguageChange} />
 
           <button
             type="submit"
