@@ -19,10 +19,10 @@ export function useSchemes(params: ListSchemesParams = {}) {
   });
 }
 
-export function useSchemeDetail(schemeId: number | null) {
+export function useSchemeDetail(schemeId: number | null, lang?: string | null) {
   return useQuery({
-    queryKey: ["scheme", schemeId],
-    queryFn: () => getSchemeById(schemeId!),
+    queryKey: ["scheme", schemeId, lang || null],
+    queryFn: () => getSchemeById(schemeId!, lang),
     enabled: schemeId !== null && Number.isInteger(schemeId) && schemeId > 0,
   });
 }

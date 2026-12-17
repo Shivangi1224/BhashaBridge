@@ -31,8 +31,9 @@ export function getSchemes({
   return apiRequest<PaginatedResponse<SchemeSummary>>(`/schemes?${params.toString()}`);
 }
 
-export function getSchemeById(schemeId: number): Promise<SchemeDetail> {
-  return apiRequest<SchemeDetail>(`/schemes/${schemeId}`);
+export function getSchemeById(schemeId: number, lang?: string | null): Promise<SchemeDetail> {
+  const query = lang?.trim() ? `?lang=${encodeURIComponent(lang.trim())}` : "";
+  return apiRequest<SchemeDetail>(`/schemes/${schemeId}${query}`);
 }
 
 export function getCategories(): Promise<CategoryListResponse> {

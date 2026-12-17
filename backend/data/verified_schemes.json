@@ -11,23 +11,54 @@
       "source_url": "https://pib.gov.in/",
       "source_type": "press_release",
       "last_checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "source_name": "National Portal of India",
+      "source_url": "https://www.india.gov.in/",
+      "source_type": "official_portal",
+      "last_checked_at": "2026-12-17T00:00:00Z"
     }
   ],
   "categories": [
     {
       "name": "Agriculture, Rural & Environment",
       "slug": "agriculture-rural-environment",
-      "description": "Central and state schemes supporting farmers, landholders, and rural livelihoods."
+      "description": "Central and state schemes supporting farmers, crop insurance, irrigation, and rural livelihoods."
     },
     {
       "name": "Health & Wellness",
       "slug": "health-wellness",
-      "description": "Public health assurance, hospitalization coverage, and medical welfare schemes."
+      "description": "Public health assurance, hospitalization coverage, maternal care, and medical welfare schemes."
     },
     {
       "name": "Business & Entrepreneurship",
       "slug": "business-entrepreneurship",
-      "description": "Micro-credit, collateral-free loans, and support for small and micro enterprises."
+      "description": "Micro-credit, collateral-free loans, and support for MSMEs, artisans, and startups."
+    },
+    {
+      "name": "Education & Learning",
+      "slug": "education-learning",
+      "description": "Scholarships, fellowships, and financial assistance for school, college, and technical students."
+    },
+    {
+      "name": "Women & Child Empowerment",
+      "slug": "women-child-empowerment",
+      "description": "Schemes supporting girl child education, maternity benefits, self-help groups, and women entrepreneurs."
+    },
+    {
+      "name": "Skills & Employment",
+      "slug": "skills-employment",
+      "description": "Vocational training, apprenticeship stipends, and rural wage employment guarantees."
+    },
+    {
+      "name": "Housing & Shelter",
+      "slug": "housing-shelter",
+      "description": "Affordable housing, clean cooking fuel, and basic household infrastructure support."
+    },
+    {
+      "name": "Social Welfare & Pensions",
+      "slug": "social-welfare-pensions",
+      "description": "Old-age pensions, unorganized sector social security, life and accident insurance."
     }
   ],
   "schemes": [
@@ -36,29 +67,110 @@
       "slug": "pm-kisan",
       "description": "A Central Sector Scheme providing direct financial income support to all landholding farmer families across India to help meet agricultural input and domestic needs.",
       "category_slug": "agriculture-rural-environment",
-      "target_beneficiaries": [
-        "Landholding farmer families with cultivable land"
-      ],
+      "target_beneficiaries": ["Landholding farmer families with cultivable land"],
       "eligibility_criteria": [
-        "Landholding farmer families with cultivable land recorded in their names in official State/UT land records.",
-        "Excludes institutional landholders, serving or retired government officers/employees (excluding MTS/Class IV/Group D), income tax payers from the last assessment year, constitutional post holders, and high-value pensioners drawing Rs. 10,000 or more per month."
+        "Landholding farmer families with cultivable land recorded in official State/UT land records.",
+        "Excludes institutional landholders, serving or retired government officers/employees (excluding MTS/Class IV/Group D), income tax payers, and constitutional post holders."
       ],
       "benefits": [
         "Rs. 6,000 per year financial assistance.",
-        "Disbursed in three equal installments of Rs. 2,000 every four months via Direct Benefit Transfer (DBT) into Aadhaar-seeded bank accounts."
+        "Disbursed in three equal installments of Rs. 2,000 every four months via Direct Benefit Transfer (DBT)."
       ],
       "application_process": [
         "Self-registration via the PM-KISAN portal (pmkisan.gov.in) under Farmers Corner.",
-        "Registration through Common Service Centres (CSCs) or designated local revenue/agriculture officials."
+        "Registration through Common Service Centres (CSCs) or local revenue officials."
       ],
-      "required_documents": [
-        "Aadhaar Number",
-        "Land Ownership / Cultivable Land Records (e.g., Khatauni)",
-        "Aadhaar-seeded Bank Account Details",
-        "Active Mobile Number"
-      ],
+      "required_documents": ["Aadhaar Number", "Land Ownership Records (Khatauni)", "Aadhaar-seeded Bank Account Details", "Active Mobile Number"],
       "state": "Central",
       "official_url": "https://www.myscheme.gov.in/schemes/pm-kisan",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "slug": "pmfby",
+      "description": "Comprehensive crop insurance scheme protecting farmers against non-preventable natural risks from pre-sowing to post-harvest stages.",
+      "category_slug": "agriculture-rural-environment",
+      "target_beneficiaries": ["All farmers including sharecroppers and tenant farmers growing notified crops"],
+      "eligibility_criteria": [
+        "Farmers cultivating notified crops in notified areas with insurable interest.",
+        "Covers both loanee and non-loanee farmers."
+      ],
+      "benefits": [
+        "Maximum farmer premium capped at 2% for Kharif, 1.5% for Rabi, and 5% for annual commercial/horticultural crops.",
+        "Remaining actuarial premium is subsidized jointly by Central and State Governments."
+      ],
+      "application_process": [
+        "Apply online via the PMFBY portal (pmfby.gov.in), nearest bank branch, or Common Service Centre (CSC)."
+      ],
+      "required_documents": ["Aadhaar Card", "Land Records / Tenancy Agreement", "Bank Passbook", "Sowing Certificate"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pmfby",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Kisan Credit Card (KCC)",
+      "slug": "kisan-credit-card",
+      "description": "Provides timely and adequate short-term institutional credit to farmers for cultivation, post-harvest expenses, and allied agricultural activities.",
+      "category_slug": "agriculture-rural-environment",
+      "target_beneficiaries": ["Individual/joint owner-cultivators", "Tenant farmers and sharecroppers", "Fisheries and animal husbandry farmers"],
+      "eligibility_criteria": [
+        "All farmers engaged in crop cultivation, animal husbandry, dairy, or fisheries."
+      ],
+      "benefits": [
+        "Revolving cash credit facility with interest subvention and prompt repayment incentive.",
+        "Collateral-free limit up to Rs. 1.60 lakh as per RBI guidelines."
+      ],
+      "application_process": [
+        "Submit application at any Commercial Bank, Regional Rural Bank, or Cooperative Bank, or apply via CSC / PM-KISAN portal."
+      ],
+      "required_documents": ["Aadhaar Card", "PAN / Voter ID", "Landholding Documents", "Passport-size Photograph"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/kcc",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "PM-KUSUM (Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan)",
+      "slug": "pm-kusum",
+      "description": "Supports installation of standalone solar agriculture pumps and grid-connected solar power plants on barren or agricultural land for farmers.",
+      "category_slug": "agriculture-rural-environment",
+      "target_beneficiaries": ["Individual farmers", "Farmer Producer Organizations (FPOs)", "Water User Associations"],
+      "eligibility_criteria": [
+        "Individual farmers or cooperatives with agricultural land or existing grid-connected pumps."
+      ],
+      "benefits": [
+        "Central and State financial subsidy on standalone solar pumps and solarization of existing grid pumps.",
+        "Extra income by selling surplus solar power to DISCOMs."
+      ],
+      "application_process": [
+        "Apply through the respective State Nodal Agency (SNA) portal listed on pmkusum.mnre.gov.in."
+      ],
+      "required_documents": ["Aadhaar Card", "Land Ownership Documents", "Bank Account Details", "Electricity Connection Details (if applicable)"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pm-kusum",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Soil Health Card Scheme",
+      "slug": "soil-health-card",
+      "description": "Provides farmers with crop-wise recommendations of nutrients and fertilizers required for individual farms to improve soil fertility and productivity.",
+      "category_slug": "agriculture-rural-environment",
+      "target_beneficiaries": ["All farmers across India"],
+      "eligibility_criteria": [
+        "Any farmer holding cultivable agricultural land."
+      ],
+      "benefits": [
+        "Free soil testing for 12 parameters and customized fertilizer dosage recommendations every two years."
+      ],
+      "application_process": [
+        "Soil samples are collected by State Agriculture Department staff or via local Krishi Vigyan Kendras (KVKs) and tracked at soilhealth.dac.gov.in."
+      ],
+      "required_documents": ["Aadhaar Number", "Land Survey / Khasra Number"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/shc",
       "source_url": "https://www.myscheme.gov.in/",
       "last_verified_at": "2026-12-17T00:00:00Z"
     },
@@ -67,64 +179,526 @@
       "slug": "ab-pmjay",
       "description": "A national public health assurance scheme providing cashless secondary and tertiary care hospitalization coverage to vulnerable and low-income families across empanelled public and private hospitals.",
       "category_slug": "health-wellness",
-      "target_beneficiaries": [
-        "Deprived rural households (SECC 2011)",
-        "Identified urban occupational worker families (SECC 2011)",
-        "Senior citizens aged 70 years and above"
-      ],
+      "target_beneficiaries": ["Deprived rural households (SECC 2011)", "Identified urban occupational worker families", "Senior citizens aged 70 years and above"],
       "eligibility_criteria": [
-        "Rural families meeting SECC 2011 deprivation criteria (e.g., kucha one-room dwelling, no adult aged 16-59, SC/ST households, or landless manual casual labor households).",
-        "Urban workers in eligible occupational categories (e.g., street vendors, domestic workers, construction workers, sanitation workers, artisans, transport workers).",
-        "Senior citizens aged 70 years and above irrespective of socioeconomic income status."
+        "Rural and urban families identified under SECC 2011 deprivation/occupational criteria.",
+        "All senior citizens aged 70 years and above irrespective of income."
       ],
       "benefits": [
-        "Health insurance coverage of Rs. 5,00,000 per family per year for secondary and tertiary care hospitalization.",
-        "Cashless and paperless access across empanelled public and private hospitals nationwide.",
-        "No restrictions on family size, age, or gender."
+        "Health insurance coverage of Rs. 5,00,000 per family per year for secondary and tertiary hospitalization.",
+        "Cashless and paperless treatment at empanelled hospitals nationwide."
       ],
       "application_process": [
-        "Check eligibility on myscheme.gov.in or the PM-JAY Beneficiary Portal (beneficiary.nha.gov.in) using mobile number, Aadhaar, or Ration Card.",
-        "Complete Aadhaar/e-KYC verification to generate an Ayushman Card for cashless hospital treatment."
+        "Verify eligibility on beneficiary.nha.gov.in or myscheme.gov.in and complete Aadhaar e-KYC to generate an Ayushman Card."
       ],
-      "required_documents": [
-        "Aadhaar Card",
-        "Ration Card or SECC/Family ID",
-        "Active Mobile Number"
-      ],
+      "required_documents": ["Aadhaar Card", "Ration Card or Family ID", "Active Mobile Number"],
       "state": "Central",
       "official_url": "https://www.myscheme.gov.in/schemes/ab-pmjay",
       "source_url": "https://www.myscheme.gov.in/",
       "last_verified_at": "2026-12-17T00:00:00Z"
     },
     {
-      "name": "Pradhan Mantri Mudra Yojana (PMMY)",
-      "slug": "pmmy",
-      "description": "A Government of India scheme providing formal, collateral-free micro-credit to non-corporate, non-farm small and micro enterprises engaged in manufacturing, processing, trading, services, and allied agricultural activities.",
-      "category_slug": "business-entrepreneurship",
-      "target_beneficiaries": [
-        "Small and micro enterprises",
-        "Individual entrepreneurs",
-        "Proprietary concerns and partnership firms"
-      ],
+      "name": "Janani Suraksha Yojana (JSY)",
+      "slug": "janani-suraksha-yojana",
+      "description": "Safe motherhood intervention under the National Health Mission promoting institutional delivery among pregnant women to reduce maternal and neonatal mortality.",
+      "category_slug": "health-wellness",
+      "target_beneficiaries": ["Pregnant women, especially from BPL, SC, and ST households"],
       "eligibility_criteria": [
-        "Non-corporate, non-farm small/micro enterprises in manufacturing, processing, trading, service sectors, or allied agricultural activities.",
-        "Applicant must not be a defaulter with any bank or financial institution."
+        "Pregnant women delivering in government or accredited private health facilities."
       ],
       "benefits": [
-        "Collateral-free loans across four categories: Shishu (up to Rs. 50,000), Kishore (Rs. 50,001 to Rs. 5 lakh), Tarun (Rs. 5,00,001 to Rs. 10 lakh), and Tarun Plus (Rs. 10,00,001 to Rs. 20 lakh).",
-        "Available as term loans, overdraft facilities, working capital, or equipment finance via Mudra Card."
+        "Cash assistance transferred directly to the mother's bank account upon institutional delivery (higher slabs in low-performing states)."
       ],
       "application_process": [
-        "Apply through public/private sector banks, regional rural banks, microfinance institutions, NBFCs, or the JanSamarth portal."
+        "Register with the local ASHA worker or ANM at the nearest Primary Health Centre (PHC) or Anganwadi Centre."
       ],
-      "required_documents": [
-        "Identity Proof (Aadhaar / Voter ID / PAN)",
-        "Address Proof",
-        "Business Registration / Activity Proof",
-        "Bank Statements"
+      "required_documents": ["Aadhaar Card", "MCP (Mother and Child Protection) Card", "Bank Account Details", "BPL / Caste Certificate (where applicable)"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/jsy",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+      "slug": "pmmvy",
+      "description": "Maternity benefit program providing partial wage compensation and nutrition support to pregnant and lactating women for the first child and second girl child.",
+      "category_slug": "women-child-empowerment",
+      "target_beneficiaries": ["Pregnant women and lactating mothers from socially and economically disadvantaged sections"],
+      "eligibility_criteria": [
+        "Women aged 19 years and above for first live birth (and second child if a girl), excluding regular government/PSU employees."
       ],
+      "benefits": [
+        "Rs. 5,000 in installments for the first child and Rs. 6,000 for the second girl child via DBT."
+      ],
+      "application_process": [
+        "Apply online through the PMMVY portal (pmmvy.wcd.gov.in) or via the nearest Anganwadi Centre / ASHA worker."
+      ],
+      "required_documents": ["Aadhaar Card", "MCP Card", "Bank/Post Office Account Details", "Eligibility Proof"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pmmvy",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)",
+      "slug": "pmbjp",
+      "description": "Provides quality generic medicines at affordable prices through dedicated Jan Aushadhi Kendras across India.",
+      "category_slug": "health-wellness",
+      "target_beneficiaries": ["All citizens requiring affordable medicines", "Pharmacists and entrepreneurs opening Jan Aushadhi Kendras"],
+      "eligibility_criteria": [
+        "Open to all citizens for purchasing medicines; D.Pharm/B.Pharm or institutions with pharmacist for opening a Kendra."
+      ],
+      "benefits": [
+        "Generic medicines priced 50% to 90% lower than branded equivalents."
+      ],
+      "application_process": [
+        "Locate nearby Jan Aushadhi Kendras or apply for Kendra dealership via janaushadhi.gov.in."
+      ],
+      "required_documents": ["Doctor Prescription (for scheduled medicines)", "D.Pharm/B.Pharm Certificate (for Kendra applicants)"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pmbjp",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Pradhan Mantri Mudra Yojana (PMMY)",
+      "slug": "pmmy",
+      "description": "Provides formal, collateral-free micro-credit to non-corporate, non-farm small and micro enterprises engaged in manufacturing, processing, trading, services, and allied agricultural activities.",
+      "category_slug": "business-entrepreneurship",
+      "target_beneficiaries": ["Small and micro enterprises", "Individual entrepreneurs", "Proprietary and partnership firms"],
+      "eligibility_criteria": [
+        "Any Indian citizen with a business plan for a non-farm income-generating activity and a clean credit track record."
+      ],
+      "benefits": [
+        "Collateral-free loans across Shishu (up to Rs. 50,000), Kishore (Rs. 50,001 to Rs. 5 lakh), Tarun (Rs. 5,00,001 to Rs. 10 lakh), and Tarun Plus (up to Rs. 20 lakh)."
+      ],
+      "application_process": [
+        "Apply via public/private sector banks, RRBs, MFIs, NBFCs, or the JanSamarth portal (jansamarth.in)."
+      ],
+      "required_documents": ["Identity Proof (Aadhaar / PAN / Voter ID)", "Address Proof", "Business Activity Proof", "Bank Statements"],
       "state": "Central",
       "official_url": "https://www.myscheme.gov.in/schemes/pmmy",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Stand-Up India Scheme",
+      "slug": "stand-up-india",
+      "description": "Facilitates bank loans between Rs. 10 lakh and Rs. 1 crore to at least one Scheduled Caste or Scheduled Tribe borrower and at least one woman borrower per bank branch for setting up greenfield enterprises.",
+      "category_slug": "business-entrepreneurship",
+      "target_beneficiaries": ["SC/ST entrepreneurs", "Women entrepreneurs"],
+      "eligibility_criteria": [
+        "SC/ST and/or women entrepreneurs aged 18 years and above setting up a greenfield enterprise in manufacturing, services, trading, or agri-allied sectors.",
+        "Non-individual enterprises must have at least 51% shareholding by SC/ST or woman entrepreneur."
+      ],
+      "benefits": [
+        "Composite bank loans from Rs. 10 lakh to Rs. 1 crore covering 75% to 85% of project cost."
+      ],
+      "application_process": [
+        "Apply online through the Stand-Up India portal (standupmitra.in), JanSamarth, or directly at any Scheduled Commercial Bank branch."
+      ],
+      "required_documents": ["Identity and Address Proof", "Caste Certificate (for SC/ST)", "Business Project Report", "PAN Card"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/sui",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Prime Minister's Employment Generation Programme (PMEGP)",
+      "slug": "pmegp",
+      "description": "Credit-linked subsidy scheme for generating self-employment opportunities through the establishment of micro-enterprises in the non-farm sector.",
+      "category_slug": "business-entrepreneurship",
+      "target_beneficiaries": ["Aspiring entrepreneurs", "Self-Help Groups", "Registered Societies and Cooperative Societies"],
+      "eligibility_criteria": [
+        "Any individual above 18 years of age; at least 8th pass for projects above Rs. 10 lakh (manufacturing) or Rs. 5 lakh (services)."
+      ],
+      "benefits": [
+        "Margin money subsidy of 15% to 35% of project cost depending on urban/rural location and general/special category."
+      ],
+      "application_process": [
+        "Apply online on the KVIC PMEGP e-Portal (kviconline.gov.in/pmegpeportal)."
+      ],
+      "required_documents": ["Aadhaar Card", "PAN Card", "Project Report", "Educational Qualification Certificate", "Caste/Special Category Certificate (if applicable)"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pmegp",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "PM Vishwakarma Scheme",
+      "slug": "pm-vishwakarma",
+      "description": "End-to-end holistic support for traditional artisans and craftspeople working with their hands and tools across 18 recognized trades.",
+      "category_slug": "business-entrepreneurship",
+      "target_beneficiaries": ["Traditional artisans and craftspeople (carpenters, blacksmiths, potters, goldsmiths, tailors, barbers, masons, etc.)"],
+      "eligibility_criteria": [
+        "Artisans and craftspeople aged 18 years and above engaged in one of the 18 family-based traditional trades in the unorganized sector."
+      ],
+      "benefits": [
+        "PM Vishwakarma Certificate and ID Card, skill upgradation with Rs. 500/day stipend, Rs. 15,000 toolkit e-voucher, and collateral-free credit up to Rs. 3 lakh at 5% interest."
+      ],
+      "application_process": [
+        "Register through the nearest Common Service Centre (CSC) on pmvishwakarma.gov.in using biometric Aadhaar authentication."
+      ],
+      "required_documents": ["Aadhaar Card", "Bank Account Details", "Ration Card", "Mobile Number"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pm-vishwakarma",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "PM SVANidhi (Prime Minister Street Vendor's AtmaNirbhar Nidhi)",
+      "slug": "pm-svanidhi",
+      "description": "Micro-credit facility providing affordable working capital loans to street vendors to resume and grow their livelihoods.",
+      "category_slug": "business-entrepreneurship",
+      "target_beneficiaries": ["Urban street vendors, hawkers, and footpath sellers"],
+      "eligibility_criteria": [
+        "Street vendors engaged in vending in urban areas with Certificate of Vending / ID card or Letter of Recommendation from ULB/TVC."
+      ],
+      "benefits": [
+        "Collateral-free working capital loans in tranches of Rs. 10,000, Rs. 20,000, and Rs. 50,000 with 7% interest subsidy and digital cashback incentives."
+      ],
+      "application_process": [
+        "Apply online on pmsvanidhi.mohua.gov.in or through any nearby Common Service Centre (CSC) or lending institution."
+      ],
+      "required_documents": ["Aadhaar Card", "Vending Certificate / ULB Letter of Recommendation", "Bank Account Details"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pm-svanidhi",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Post-Matric Scholarship for SC/ST/OBC/Minority Students (NSP)",
+      "slug": "nsp-post-matric-scholarship",
+      "description": "Financial assistance through the National Scholarship Portal to enable students from economically weaker and reserved categories to pursue post-matriculation and higher education.",
+      "category_slug": "education-learning",
+      "target_beneficiaries": ["Students pursuing Class 11, Class 12, undergraduate, postgraduate, and professional degrees"],
+      "eligibility_criteria": [
+        "Indian students enrolled in recognized post-matric institutions meeting category-specific family annual income ceilings (typically Rs. 2.5 lakh to Rs. 8 lakh depending on scheme)."
+      ],
+      "benefits": [
+        "Tuition and compulsory non-refundable fee reimbursement plus monthly maintenance allowance directly to student bank accounts."
+      ],
+      "application_process": [
+        "Register and submit One-Time Registration (OTR) and application on the National Scholarship Portal (scholarships.gov.in)."
+      ],
+      "required_documents": ["Aadhaar Card", "Income Certificate", "Caste/Category Certificate", "Previous Marksheet", "Fee Receipt", "Bank Passbook"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pmss",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+      "slug": "csss-college-scholarship",
+      "description": "Merit-cum-means scholarship by the Department of Higher Education supporting meritorious students from low-income families pursuing college and university courses.",
+      "category_slug": "education-learning",
+      "target_beneficiaries": ["Meritorious undergraduate and postgraduate college students"],
+      "eligibility_criteria": [
+        "Students above the 80th percentile in Class 12 board exams, pursuing regular degree courses, with gross parental/family income up to Rs. 4.5 lakh per annum."
+      ],
+      "benefits": [
+        "Rs. 12,000 per annum at graduation level (first 3 years) and Rs. 20,000 per annum at post-graduation level."
+      ],
+      "application_process": [
+        "Apply online via the National Scholarship Portal (scholarships.gov.in) during the annual application window."
+      ],
+      "required_documents": ["Class 12 Marksheet", "Income Certificate", "Aadhaar Card", "Bonafide Student Certificate", "Bank Account Details"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/csss",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "AICTE Pragati Scholarship Scheme for Girl Students",
+      "slug": "aicte-pragati-scholarship",
+      "description": "Technical education scholarship empowering meritorious girl students pursuing AICTE-approved degree or diploma courses in engineering and technology.",
+      "category_slug": "education-learning",
+      "target_beneficiaries": ["Girl students in AICTE-approved technical degree or diploma programs"],
+      "eligibility_criteria": [
+        "Girl students admitted to 1st year of technical degree/diploma courses in AICTE-approved institutions with family income up to Rs. 8 lakh per annum (up to two girls per family)."
+      ],
+      "benefits": [
+        "Rs. 50,000 per annum for every year of study (covering tuition fees, computer, books, and equipment)."
+      ],
+      "application_process": [
+        "Apply online via the National Scholarship Portal (scholarships.gov.in) under the AICTE scheme section."
+      ],
+      "required_documents": ["Aadhaar Card", "Family Income Certificate", "Admission Letter", "10th/12th Marksheets", "Bank Passbook"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pragati",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "PM-YASASVI Scholarship Scheme",
+      "slug": "pm-yasasvi",
+      "description": "PM Young Achievers Scholarship Award Scheme for Vibrant India supporting OBC, EBC, and DNT students in Class 9 to 12 and higher education.",
+      "category_slug": "education-learning",
+      "target_beneficiaries": ["OBC, Economically Backward Class (EBC), and Denotified/Nomadic Tribe (DNT) students"],
+      "eligibility_criteria": [
+        "Students belonging to OBC, EBC, or DNT categories with annual parental income not exceeding Rs. 2.5 lakh."
+      ],
+      "benefits": [
+        "Scholarship covering tuition and hostel fees up to Rs. 75,000 per year for Class 9–10 and Rs. 1,25,000 per year for Class 11–12 in top-class schools."
+      ],
+      "application_process": [
+        "Apply online through the National Scholarship Portal (scholarships.gov.in) / NTA YASASVI portal."
+      ],
+      "required_documents": ["Aadhaar Card", "OBC/EBC/DNT Certificate", "Income Certificate", "School Enrollment Proof"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pm-yasasvi",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "PM-USPY / PM Vidyalaxmi Education Loan Scheme",
+      "slug": "pm-vidyalaxmi",
+      "description": "Provides collateral-free, guarantor-free education loans and interest subvention to meritorious students admitted to Quality Higher Education Institutions (QHEIs) in India.",
+      "category_slug": "education-learning",
+      "target_beneficiaries": ["Meritorious students admitted to top NIRF-ranked higher education institutions"],
+      "eligibility_criteria": [
+        "Students admitted to recognized QHEIs; 3% interest subvention for family income up to Rs. 8 lakh and full interest subvention up to Rs. 4.5 lakh under PM-USP CSIS."
+      ],
+      "benefits": [
+        "Collateral-free education loans covering full tuition and course expenses with 75% credit guarantee on loans up to Rs. 7.5 lakh."
+      ],
+      "application_process": [
+        "Apply through the unified PM-Vidyalaxmi portal (pmvidyalaxmi.co.in)."
+      ],
+      "required_documents": ["Aadhaar Card", "Admission Offer Letter", "Family Income Certificate", "Academic Marksheets"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pm-vidyalaxmi",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Sukanya Samriddhi Yojana (SSY)",
+      "slug": "sukanya-samriddhi-yojana",
+      "description": "Small savings scheme under Beti Bachao Beti Padhao designed to build a dedicated education and marriage fund for the girl child with tax benefits.",
+      "category_slug": "women-child-empowerment",
+      "target_beneficiaries": ["Parents or legal guardians of a girl child below 10 years of age"],
+      "eligibility_criteria": [
+        "Account can be opened by parents/legal guardian for a girl child below 10 years (maximum 2 girl children per family)."
+      ],
+      "benefits": [
+        "High government-notified compound interest rate with EEE tax exemption under Section 80C and partial withdrawal allowed for higher education at age 18."
+      ],
+      "application_process": [
+        "Open an account at any India Post office or authorized public/private sector bank branch."
+      ],
+      "required_documents": ["Girl Child Birth Certificate", "Parent/Guardian Identity & Address Proof", "Photographs"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/ssy",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission (DAY-NRLM / Lakhpati Didi)",
+      "slug": "day-nrlm-lakhpati-didi",
+      "description": "Organizes rural poor women into Self-Help Groups (SHGs) and provides revolving funds, bank credit linkage, and enterprise training to achieve sustainable household incomes.",
+      "category_slug": "women-child-empowerment",
+      "target_beneficiaries": ["Rural women in Self-Help Groups (SHGs)"],
+      "eligibility_criteria": [
+        "Rural women households mobilized into Self-Help Groups across India."
+      ],
+      "benefits": [
+        "Revolving fund support, community investment fund, interest subvention on SHG bank loans, and livelihood skill training."
+      ],
+      "application_process": [
+        "Join or form a village Self-Help Group through the respective State Rural Livelihoods Mission (SRLM) / Block Mission Management Unit."
+      ],
+      "required_documents": ["Aadhaar Card", "Bank Account Details", "SHG Membership Record"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/day-nrlm",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)",
+      "slug": "pmkvy",
+      "description": "Flagship skill development scheme enabling Indian youth to take up industry-relevant, NSQF-aligned skill training for better employability and entrepreneurship.",
+      "category_slug": "skills-employment",
+      "target_beneficiaries": ["Indian youth (school/college dropouts and unemployed youth)"],
+      "eligibility_criteria": [
+        "Unemployed youth or school/college dropouts of Indian nationality aged 15 to 45 years."
+      ],
+      "benefits": [
+        "Free short-term industry skill training, Recognition of Prior Learning (RPL), NSQF certification, and placement assistance."
+      ],
+      "application_process": [
+        "Register and enroll in accredited training centers via the Skill India Digital Hub (skillindiadigital.gov.in)."
+      ],
+      "required_documents": ["Aadhaar Card", "Bank Account Details", "Educational Qualification Proof"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pmkvy",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)",
+      "slug": "mgnrega",
+      "description": "Guarantees at least 100 days of wage employment in a financial year to every rural household whose adult members volunteer to do unskilled manual work.",
+      "category_slug": "skills-employment",
+      "target_beneficiaries": ["Adult members of rural households willing to do unskilled manual work"],
+      "eligibility_criteria": [
+        "Any rural household adult aged 18 years or above registered with the local Gram Panchayat."
+      ],
+      "benefits": [
+        "Legal guarantee of 100 days of paid unskilled employment per household per year, with wages credited directly to bank/post office accounts."
+      ],
+      "application_process": [
+        "Apply for a Job Card at the local Gram Panchayat office."
+      ],
+      "required_documents": ["Aadhaar Card", "Proof of Residence", "Bank/Post Office Account Details", "Passport-size Photograph"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/mgnrega",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "National Apprenticeship Promotion Scheme (NAPS-2)",
+      "slug": "naps-2",
+      "description": "Promotes apprenticeship training in industry by providing partial stipend support via Direct Benefit Transfer to apprentices.",
+      "category_slug": "skills-employment",
+      "target_beneficiaries": ["Youth seeking on-the-job industrial apprenticeship training"],
+      "eligibility_criteria": [
+        "Indian citizens aged 14 to 35 years meeting minimum educational/ITI qualifications for designated or optional trades."
+      ],
+      "benefits": [
+        "Monthly apprenticeship stipend with 25% of prescribed stipend (up to Rs. 1,500/month) reimbursed by the government directly via DBT."
+      ],
+      "application_process": [
+        "Register on the Apprenticeship India portal (apprenticeshipindia.gov.in) and apply to listed establishments."
+      ],
+      "required_documents": ["Aadhaar Card", "Educational/ITI Certificates", "Bank Account Details"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/naps",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Pradhan Mantri Ujjwala Yojana (PMUY 2.0)",
+      "slug": "pm-ujjwala-yojana",
+      "description": "Provides deposit-free LPG cooking gas connections to adult women from poor households to safeguard health and reduce indoor air pollution.",
+      "category_slug": "housing-shelter",
+      "target_beneficiaries": ["Adult women of BPL, SC/ST, PMAY, Antyodaya, and migrant poor households"],
+      "eligibility_criteria": [
+        "Adult woman (18+ years) belonging to an eligible poor household with no existing LPG connection in the household."
+      ],
+      "benefits": [
+        "Deposit-free LPG connection, first refill, and hotplate (stove) provided free of cost, plus targeted refill subsidy."
+      ],
+      "application_process": [
+        "Apply online at pmuy.gov.in or submit KYC form at any nearby LPG distributor (Indane, BharatGas, HP Gas)."
+      ],
+      "required_documents": ["Aadhaar Card", "Ration Card / Family Proof", "Bank Account Details"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pmuy",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Pradhan Mantri Awas Yojana - Urban (PMAY-U 2.0)",
+      "slug": "pmay-urban",
+      "description": "Central assistance for EWS, LIG, and MIG urban families to construct, purchase, or enhance a pucca house with basic civic amenities.",
+      "category_slug": "housing-shelter",
+      "target_beneficiaries": ["Urban Economically Weaker Section (EWS), Low Income Group (LIG), and Middle Income Group (MIG) families"],
+      "eligibility_criteria": [
+        "Urban families not owning a pucca house anywhere in India, meeting income limits (EWS up to Rs. 3 lakh, LIG up to Rs. 6 lakh, MIG up to Rs. 9 lakh)."
+      ],
+      "benefits": [
+        "Interest subsidy on home loans or financial assistance for Beneficiary-Led Construction (BLC) and Affordable Housing in Partnership (AHP)."
+      ],
+      "application_process": [
+        "Apply online via the unified PMAY-U 2.0 portal (pmaymis.gov.in) or through Urban Local Bodies / CSCs."
+      ],
+      "required_documents": ["Aadhaar Card", "Income Proof", "Bank Account Details", "Land/Property Documents (for BLC)"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pmay-u",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Pradhan Mantri Awas Yojana - Gramin (PMAY-G)",
+      "slug": "pmay-gramin",
+      "description": "Provides financial assistance to houseless rural families and households living in kutcha or dilapidated houses for constructing a pucca house with basic amenities.",
+      "category_slug": "housing-shelter",
+      "target_beneficiaries": ["Houseless and kutcha-house rural households identified via SECC 2011 / Awaas+"],
+      "eligibility_criteria": [
+        "Rural households without a pucca house identified by Gram Sabha and SECC/Awaas+ survey."
+      ],
+      "benefits": [
+        "Rs. 1.20 lakh in plain areas and Rs. 1.30 lakh in hilly/difficult areas, plus 90–95 days of MGNREGA unskilled wage convergence and toilet assistance."
+      ],
+      "application_process": [
+        "Beneficiaries are verified through Gram Sabha and registered on the AwaasSoft / PMAY-G portal (pmayg.nic.in)."
+      ],
+      "required_documents": ["Aadhaar Card", "MGNREGA Job Card", "Bank Account Details", "Consent for Aadhaar Seeding"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pmay-g",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Atal Pension Yojana (APY)",
+      "slug": "atal-pension-yojana",
+      "description": "Guaranteed minimum monthly pension scheme for citizens in the unorganized sector upon reaching 60 years of age.",
+      "category_slug": "social-welfare-pensions",
+      "target_beneficiaries": ["Unorganized sector workers and Indian citizens aged 18 to 40 years"],
+      "eligibility_criteria": [
+        "Indian citizens aged 18 to 40 years with a savings bank or post office account who are not income-tax payers."
+      ],
+      "benefits": [
+        "Guaranteed monthly pension of Rs. 1,000, Rs. 2,000, Rs. 3,000, Rs. 4,000, or Rs. 5,000 after age 60, with spouse pension and corpus return to nominee."
+      ],
+      "application_process": [
+        "Enroll through your savings bank branch, internet banking, or post office."
+      ],
+      "required_documents": ["Aadhaar Card", "Savings Bank Account", "Active Mobile Number"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/apy",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
+      "slug": "ignoaps",
+      "description": "Non-contributory monthly old-age pension under NSAP for senior citizens living below the poverty line (BPL).",
+      "category_slug": "social-welfare-pensions",
+      "target_beneficiaries": ["Senior citizens aged 60 years and above from BPL households"],
+      "eligibility_criteria": [
+        "Indian citizens aged 60 years or above belonging to a household living Below Poverty Line (BPL)."
+      ],
+      "benefits": [
+        "Central monthly pension (Rs. 200/month for ages 60–79 and Rs. 500/month for ages 80+), often topped up by respective State Governments."
+      ],
+      "application_process": [
+        "Apply through the local Gram Panchayat, Municipal Office, Block Development Office, or State Social Welfare Portal / UMANG."
+      ],
+      "required_documents": ["Aadhaar Card", "Age Proof", "BPL Ration Card / Income Proof", "Bank/Post Office Account Details"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/ignoaps",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY) & Jeevan Jyoti Bima Yojana (PMJJBY)",
+      "slug": "pmsby-pmjjby",
+      "description": "Affordable government-backed accidental death/disability insurance (PMSBY) and life insurance (PMJJBY) schemes for bank account holders.",
+      "category_slug": "social-welfare-pensions",
+      "target_beneficiaries": ["Savings bank account holders aged 18 to 70 years (PMSBY) and 18 to 50 years (PMJJBY)"],
+      "eligibility_criteria": [
+        "Indian citizens with an individual savings bank or post office account consenting to auto-debit."
+      ],
+      "benefits": [
+        "PMSBY: Rs. 2 lakh accidental death/full disability cover at Rs. 20/year. PMJJBY: Rs. 2 lakh life cover at Rs. 436/year."
+      ],
+      "application_process": [
+        "Enroll via your bank branch, net banking, or mobile banking app (jansuraksha.gov.in)."
+      ],
+      "required_documents": ["Aadhaar Card", "Savings Bank Account", "Nominee Details"],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pmsby",
       "source_url": "https://www.myscheme.gov.in/",
       "last_verified_at": "2026-12-17T00:00:00Z"
     }
@@ -137,6 +711,24 @@
       "data_source_url": "https://pib.gov.in/",
       "scheme_slug": "pm-kisan",
       "published_at": "2026-10-30T00:00:00Z",
+      "verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "title": "AB-PMJAY Senior Citizen Coverage Expanded for All Citizens Aged 70 and Above",
+      "description": "Under Ayushman Bharat PM-JAY, all senior citizens aged 70 years and above are eligible for Rs. 5 lakh annual cashless health cover irrespective of socioeconomic income status.",
+      "source_url": "https://www.myscheme.gov.in/schemes/ab-pmjay",
+      "data_source_url": "https://www.myscheme.gov.in/",
+      "scheme_slug": "ab-pmjay",
+      "published_at": "2026-09-15T00:00:00Z",
+      "verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "title": "PMMY Tarun Plus Category Enhances Mudra Loan Limit Up to Rs. 20 Lakh",
+      "description": "Pradhan Mantri Mudra Yojana now includes the Tarun Plus category, enabling established micro-enterprises with successful repayment history to access loans up to Rs. 20 lakh.",
+      "source_url": "https://www.myscheme.gov.in/schemes/pmmy",
+      "data_source_url": "https://www.myscheme.gov.in/",
+      "scheme_slug": "pmmy",
+      "published_at": "2026-08-20T00:00:00Z",
       "verified_at": "2026-12-17T00:00:00Z"
     }
   ]

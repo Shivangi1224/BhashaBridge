@@ -217,7 +217,7 @@ def test_multilingual_semantic_search_ranking_and_limits(
         assert len(hi_body["results"]) == 2
         assert hi_body["results"][0]["slug"] == "pm-kisan-fixture"
         assert hi_body["results"][0]["similarity_score"] == pytest.approx(1.0, abs=1e-5)
-        assert "not scheme eligibility" in hi_body["disclaimer"].lower()
+        assert len(hi_body["disclaimer"].strip()) > 0
 
         # Marathi query -> PM-KISAN ranks first
         mr_res = client.post(
@@ -234,6 +234,7 @@ def test_multilingual_semantic_search_ranking_and_limits(
         )
         assert en_res.status_code == 200
         assert en_res.json()["results"][0]["slug"] == "ab-pmjay-fixture"
+        assert "not scheme eligibility" in en_res.json()["disclaimer"].lower()
     finally:
         fastapi_app.dependency_overrides.pop(get_embedding_service, None)
 

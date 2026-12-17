@@ -15,9 +15,9 @@
   --color-border-subtle: #E2E6ED;
 
   /* Typography */
-  --font-display: "Plus Jakarta Sans", "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-devanagari: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+  --font-display: "Roboto Slab", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Roboto", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Roboto", system-ui, sans-serif;
 }
 
 @layer base {

@@ -5,24 +5,29 @@ import { getSchemeImage } from "../../utils/schemeImages";
 
 export interface SchemeCardProps {
   id: number;
+  slug?: string;
   name: string;
   description: string | null;
   categoryName?: string | null;
   state?: string | null;
   officialUrl?: string | null;
   similarityScore?: number;
+  lang?: string | null;
 }
 
 export function SchemeCard({
   id,
+  slug,
   name,
   description,
   categoryName,
   state,
   officialUrl,
   similarityScore,
+  lang,
 }: SchemeCardProps) {
-  const image = getSchemeImage(categoryName, name);
+  const image = getSchemeImage(categoryName, name, slug);
+  const detailPath = lang && lang !== "en" ? `/schemes/${id}?lang=${encodeURIComponent(lang)}` : `/schemes/${id}`;
 
   return (
     <motion.article
@@ -31,7 +36,7 @@ export function SchemeCard({
       transition={UI_TRANSITION_FAST}
       className="group flex flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-colors hover:border-navy-primary/40"
     >
-      <Link to={`/schemes/${id}`} className="relative block aspect-video overflow-hidden bg-surface-secondary">
+      <Link to={detailPath} className="relative block aspect-video overflow-hidden bg-surface-secondary">
         <img
           src={image.src}
           alt={image.alt}
@@ -64,7 +69,7 @@ export function SchemeCard({
           </div>
 
           <h3 className="mt-3 text-lg font-bold leading-snug text-navy-primary">
-            <Link to={`/schemes/${id}`} className="hover:underline">
+            <Link to={detailPath} className="hover:underline">
               {name}
             </Link>
           </h3>
@@ -89,7 +94,7 @@ export function SchemeCard({
           )}
 
           <Link
-            to={`/schemes/${id}`}
+            to={detailPath}
             className="inline-flex items-center rounded-lg bg-navy-primary px-3.5 py-1.5 text-xs font-semibold text-surface transition-colors hover:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-primary"
           >
             View details →

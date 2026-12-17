@@ -40,6 +40,7 @@ export function CategoriesPage() {
 
   const schemeItems = (schemesData?.items ?? []).map((scheme) => ({
     id: scheme.id,
+    slug: scheme.slug,
     name: scheme.name,
     description: scheme.description,
     categoryName: scheme.category?.name ?? null,

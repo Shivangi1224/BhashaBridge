@@ -2,13 +2,19 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
-from app.schemas.search import SearchRequest, SearchResponse, SearchResultItem
+from app.schemas.search import (
+    SEMANTIC_SEARCH_DISCLAIMER,
+    SearchRequest,
+    SearchResponse,
+    SearchResultItem,
+)
 from app.services.embedding_service import (
     EmbeddingError,
     EmbeddingValidationError,
     Param2EmbeddingService,
 )
 from app.services.search_service import SearchService
+from app.services.translation_service import detect_query_language, translate_many
 
 router = APIRouter(prefix="/search", tags=["Semantic Search"])
 
@@ -37,14 +43,40 @@ def semantic_search(
             detail=f"Semantic search is currently unavailable: {exc}",
         ) from exc
 
+    target_lang = detect_query_language(request.query, request.language)
+
+    texts_to_translate: list[str] = [SEMANTIC_SEARCH_DISCLAIMER]
+    for match in matches:
+        texts_to_translate.append(match.name)
+        if match.description:
+            texts_to_translate.append(match.description)
+        if match.category:
+            texts_to_translate.append(match.category)
+        if match.state:
+            texts_to_translate.append(match.state)
+
+    translated = translate_many(texts_to_translate, target_lang)
+
     results = [
         SearchResultItem(
             scheme_id=match.scheme_id,
-            name=match.name,
+            name=translated.get(match.name, match.name),
             slug=match.slug,
-            description=match.description,
-            category=match.category,
-            state=match.state,
+            description=(
+                translated.get(match.description, match.description)
+                if match.description
+                else None
+            ),
+            category=(
+                translated.get(match.category, match.category)
+                if match.category
+                else None
+            ),
+            state=(
+                translated.get(match.state, match.state)
+                if match.state
+                else None
+            ),
             similarity_score=match.similarity_score,
             official_url=match.official_url,
             last_verified_at=match.last_verified_at,
@@ -53,6 +85,7 @@ def semantic_search(
     ]
     return SearchResponse(
         query=request.query,
-        language=request.language,
+        language=target_lang,
+        disclaimer=translated.get(SEMANTIC_SEARCH_DISCLAIMER, SEMANTIC_SEARCH_DISCLAIMER),
         results=results,
     )

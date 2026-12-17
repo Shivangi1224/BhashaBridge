@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { SchemeDetails } from "../components/schemes/SchemeDetails";
 import { ErrorState } from "../components/ui/ErrorState";
 import { LoadingSpinner } from "../components/ui/LoadingSpinner";
@@ -6,11 +6,14 @@ import { useSchemeDetail } from "../hooks/useSchemes";
 
 export function SchemeDetailsPage() {
   const { id } = useParams<{ id: string }>();
+  const [searchParams] = useSearchParams();
+  const lang = searchParams.get("lang");
   const numericId = id ? Number(id) : NaN;
   const isValidId = Number.isInteger(numericId) && numericId > 0;
 
   const { data, isLoading, error, refetch } = useSchemeDetail(
     isValidId ? numericId : null,
+    lang,
   );
 
   return (

@@ -4,7 +4,9 @@ from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.schemas.common import PaginatedResponse
 from app.schemas.scheme import SchemeDetail, SchemeSummary
+from app.schemas.search import SUPPORTED_LANGUAGES
 from app.services.scheme_service import SchemeService
+from app.services.translation_service import translate_structured_field, translate_text
 
 router = APIRouter(prefix="/schemes", tags=["Schemes"])
 
@@ -42,6 +44,9 @@ def list_schemes(
 @router.get("/{scheme_id}", response_model=SchemeDetail)
 def get_scheme_detail(
     scheme_id: int = Path(..., gt=0, description="Unique scheme identifier"),
+    lang: str | None = Query(
+        default=None, max_length=10, description="Optional response language code"
+    ),
     db: Session = Depends(get_db),
 ) -> SchemeDetail:
     service = SchemeService(db)
@@ -51,4 +56,29 @@ def get_scheme_detail(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Scheme not found.",
         )
-    return SchemeDetail.model_validate(scheme)
+
+    detail = SchemeDetail.model_validate(scheme)
+    target_lang = lang.strip().lower() if lang else "en"
+    if target_lang and target_lang != "en" and target_lang in SUPPORTED_LANGUAGES:
+        detail.name = translate_text(detail.name, target_lang)
+        if detail.description:
+            detail.description = translate_text(detail.description, target_lang)
+        if detail.state:
+            detail.state = translate_text(detail.state, target_lang)
+        if detail.category:
+            detail.category.name = translate_text(detail.category.name, target_lang)
+        detail.target_beneficiaries = translate_structured_field(
+            detail.target_beneficiaries, target_lang
+        )
+        detail.eligibility_criteria = translate_structured_field(
+            detail.eligibility_criteria, target_lang
+        )
+        detail.benefits = translate_structured_field(detail.benefits, target_lang)
+        detail.application_process = translate_structured_field(
+            detail.application_process, target_lang
+        )
+        detail.required_documents = translate_structured_field(
+            detail.required_documents, target_lang
+        )
+
+    return detail

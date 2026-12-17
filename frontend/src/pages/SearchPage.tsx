@@ -55,12 +55,14 @@ export function SearchPage() {
 
   const mappedResults = (data?.results ?? []).map((item) => ({
     id: item.scheme_id,
+    slug: item.slug,
     name: item.name,
     description: item.description,
     categoryName: item.category,
     state: item.state,
     officialUrl: item.official_url,
     similarityScore: item.similarity_score,
+    lang: data?.language ?? activeLanguage,
   }));
 
   return (
