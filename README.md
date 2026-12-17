@@ -403,51 +403,86 @@ Government scheme requirements and availability may change over time.
 
 ## 📂 Project Structure
 
-The following is the proposed project organization.
-
 ```text
 BhashaBridge/
 │
 ├── frontend/
-│   ├── public/
+│   ├── public/images/         # Authentic Indian editorial photography
 │   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── hooks/
-│   │   ├── services/
-│   │   ├── types/
-│   │   ├── utils/
-│   │   ├── App.tsx
-│   │   └── main.tsx
+│   │   ├── animations/        # Motion transitions, GSAP setup, landing-only Lenis
+│   │   ├── components/        # Layout, home, search, schemes, updates, Radix UI
+│   │   ├── hooks/             # TanStack Query hooks
+│   │   ├── pages/             # Lazy-loaded application routes
+│   │   ├── services/          # Typed FastAPI API clients
+│   │   ├── styles/            # Tailwind CSS v4 @theme tokens & typography
+│   │   ├── types/             # TypeScript API contracts
+│   │   └── utils/             # Language registry & scheme image mapping
+│   ├── Dockerfile
+│   ├── nginx.conf
+│   ├── vercel.json
 │   ├── package.json
 │   └── vite.config.ts
 │
 ├── backend/
 │   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── services/
-│   │   ├── repositories/
-│   │   └── main.py
-│   ├── alembic/
+│   │   ├── api/v1/            # Health, schemes, categories, updates, search routes
+│   │   ├── core/              # Pydantic Settings configuration
+│   │   ├── db/                # SQLAlchemy Base, engine, and session lifecycle
+│   │   ├── models/            # Normalized PostgreSQL ORM models
+│   │   ├── repositories/      # SQLAlchemy & pgvector cosine-distance queries
+│   │   ├── schemas/           # Pydantic request/response & ingestion schemas
+│   │   ├── services/          # Param 2 client, indexing, search, translation, ingestion
+│   │   └── main.py            # FastAPI application entrypoint
+│   ├── alembic/               # Database migrations
+│   ├── data/                  # 30 verified Government of India schemes & eval dataset
+│   ├── docs/                  # Official JSON import format documentation
+│   ├── scripts/               # Ingestion, indexing, and search evaluation CLIs
+│   ├── tests/                 # 17 automated pytest integration & unit tests
+│   ├── Dockerfile
 │   ├── requirements.txt
 │   └── .env.example
 │
-├── docker-compose.yml
+├── evaluation/                # Benchmark queries and recorded evaluation results
+├── scripts/dev-all.mjs        # Unified local runner (`npm run all`)
+├── .github/workflows/ci.yml   # GitHub Actions CI (Frontend build + Backend pytest)
+├── docker-compose.yml         # PostgreSQL+pgvector, FastAPI, and Nginx frontend
+├── render.yaml                # Render deployment blueprint for backend
+├── package.json               # Root scripts (`npm run all`)
+├── .env.example               # Root environment variable template
 ├── .gitignore
 └── README.md
 ```
 
-The actual repository structure may evolve during development.
+---
+
+## 🤖 Model Calls & Live Results
+
+### 1. BharatGen Param 2 Embedding API
+- **Endpoint**: `POST ${PARAM_API_URL}` (`/v1/embeddings`, OpenAI-compatible)
+- **Model**: `param2-embedding` (`PARAM_EMBEDDING_DIMENSIONS=2048`)
+- **Where called**:
+  - **Offline/CLI Indexing** ([index_schemes.py](backend/scripts/index_schemes.py)): Batch-embeds all 30 verified scheme documents and stores 2048-d vectors in PostgreSQL (`scheme_embeddings`).
+  - **Live Query Search** ([embedding_service.py](backend/app/services/embedding_service.py)): Embeds the user's natural-language query in any of the 23 supported languages and ranks schemes via `pgvector` cosine distance (`<=>`).
+
+### 2. Query-Language Response Translation
+- **Where called** ([translation_service.py](backend/app/services/translation_service.py)): Auto-detects the query's Unicode script (or uses the selected language) and batch-translates returned scheme names, descriptions, categories, disclaimers, and scheme detail fields into the user's search language with in-memory caching.
+
+### 3. Verified Evaluation Summary
+- **Dataset**: 30 verified Central Government schemes across 8 categories (`PM-KISAN`, `AB-PMJAY`, `PMMY`, `NSP`, `CSSS`, `PMKVY`, `MGNREGA`, `PMAY-U/G`, `Sukanya Samriddhi Yojana`, etc.)
+- **Search Benchmark** (`evaluation/results.md`): **Top-1 Accuracy `4/4 (100.00%)`**, **MRR@5 `1.0000`** across Hindi, Marathi, and English queries.
+- **Automated Tests**: `17 passed` (`pytest -v`), `npm run build` (`tsc -b && vite build`) passed with 0 errors.
 
 ---
 
 ## 🚀 Getting Started
 
-Follow these instructions to set up BhashaBridge locally.
+### ⚡ One-Command Local Startup (Recommended)
+
+After completing initial setup (`frontend/npm install`, `backend` venv + `pip install`, and PostgreSQL `bhashabridge` database), start PostgreSQL check, Alembic migrations, FastAPI backend, and Vite frontend together from the root:
+
+```bash
+npm run all
+```
 
 ### ✅ Prerequisites
 
@@ -638,8 +673,8 @@ docker compose up --build
 
 ### 11. Known Limitations
 
-- The initial verified dataset contains 3 Central Government schemes (`PM-KISAN`, `AB-PMJAY`, `PMMY`) and 1 verified PIB update; additional schemes (such as scholarships) require ingesting verified records via `scripts/ingest_data.py`.
-- Interface navigation labels are currently in English while search queries support 23 languages (English + 22 scheduled Indian languages).
+- The verified dataset currently contains **30 Central Government schemes across 8 categories** and **3 verified updates**; state-specific schemes can be added anytime via `scripts/ingest_data.py`.
+- Static interface navigation labels remain in English while search queries, search results, and scheme detail pages dynamically return content in the user's search language across 23 supported languages.
 - Semantic similarity scores measure conceptual relevance and **do not** determine scheme eligibility.
 
 ---

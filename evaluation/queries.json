@@ -1,0 +1,35 @@
+{
+  "description": "Multilingual query-to-scheme relevance evaluation dataset for BhashaBridge.",
+  "cases": [
+    {
+      "id": "eval-hi-farmer-support",
+      "language": "hi",
+      "query": "किसानों के लिए आर्थिक सहायता",
+      "expected_scheme_slugs": ["pm-kisan"]
+    },
+    {
+      "id": "eval-mr-farmer-support",
+      "language": "mr",
+      "query": "शेतकऱ्यांसाठी वार्षिक आर्थिक मदत योजना",
+      "expected_scheme_slugs": ["pm-kisan"]
+    },
+    {
+      "id": "eval-en-health-insurance",
+      "language": "en",
+      "query": "Cashless hospital treatment insurance for low-income families",
+      "expected_scheme_slugs": ["ab-pmjay"]
+    },
+    {
+      "id": "eval-hi-small-business-loan",
+      "language": "hi",
+      "query": "छोटे व्यवसाय के लिए बिना गारंटी का ऋण",
+      "expected_scheme_slugs": ["pmmy"]
+    },
+    {
+      "id": "eval-mr-college-scholarship",
+      "language": "mr",
+      "query": "मला कॉलेजच्या शिक्षणासाठी शिष्यवृत्ती हवी आहे",
+      "expected_scheme_slugs": ["csss-college-scholarship", "nsp-post-matric-scholarship"]
+    }
+  ]
+}
