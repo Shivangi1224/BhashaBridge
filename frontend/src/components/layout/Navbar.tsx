@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { motion } from "motion/react";
 import { NavLink } from "react-router-dom";
+import { UI_SPRING_SNAPPY } from "../../animations/motion/transitions";
 import {
   Dialog,
   DialogClose,
@@ -17,25 +19,39 @@ const NAV_ITEMS = [
   { to: "/about", label: "About" },
 ] as const;
 
-function navLinkClass({ isActive }: { isActive: boolean }): string {
-  return `rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-primary ${
-    isActive
-      ? "bg-surface-secondary text-navy-primary"
-      : "text-text-secondary hover:bg-surface-secondary hover:text-navy-primary"
-  }`;
-}
-
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <nav aria-label="Primary navigation" className="flex items-center">
-      {/* Desktop links */}
+      {/* Desktop links with restrained Motion baton underline */}
       <ul className="hidden items-center gap-1 md:flex">
         {NAV_ITEMS.map((item) => (
           <li key={item.to}>
-            <NavLink to={item.to} end={item.to === "/"} className={navLinkClass}>
-              {item.label}
+            <NavLink
+              to={item.to}
+              end={item.to === "/"}
+              className={({ isActive }) =>
+                `relative inline-block rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-primary ${
+                  isActive
+                    ? "text-navy-primary"
+                    : "text-text-secondary hover:bg-surface-secondary hover:text-navy-primary"
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <span>{item.label}</span>
+                  {isActive ? (
+                    <motion.span
+                      layoutId="nav-active-baton"
+                      transition={UI_SPRING_SNAPPY}
+                      className="absolute right-3 bottom-0.5 left-3 h-0.5 rounded-full bg-saffron"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                </>
+              )}
             </NavLink>
           </li>
         ))}

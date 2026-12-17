@@ -19,30 +19,42 @@ export function Hero() {
   }
 
   return (
-    <section className="border-b border-border-subtle bg-surface-secondary">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+    <section className="relative overflow-hidden bg-navy-deep text-surface">
+      {/* Authentic Indian architectural photography */}
+      <img
+        src="/images/hero-india.jpg"
+        alt="Sunlit Indian sandstone civic colonnade and public promenade"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+
+      {/* Controlled deep navy overlay for strong contrast */}
+      <div
+        className="absolute inset-0 bg-navy-deep/80"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-4 pt-14 pb-24 sm:px-6 sm:pt-20 sm:pb-28">
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={UI_TRANSITION_FAST}
-          className="mx-auto max-w-3xl text-center"
+          className="max-w-3xl"
         >
-          <p className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-3.5 py-1 text-xs font-semibold text-navy-primary">
+          <p className="inline-flex items-center gap-2 rounded-full border border-surface/20 bg-navy-primary/80 px-3.5 py-1 text-xs font-semibold tracking-wide text-surface">
             <span className="h-2 w-2 rounded-full bg-saffron" aria-hidden="true" />
             <span>One India. Many Languages. Equal Opportunities.</span>
           </p>
 
-          <h1 className="mt-5 text-3xl font-bold tracking-tight text-navy-primary sm:text-5xl">
+          <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-surface sm:text-5xl">
             Discover Government Schemes in Your Language
           </h1>
 
-          <p className="mt-4 text-base text-text-secondary sm:text-lg">
-            Breaking Language Barriers, One Search at a Time. Search welfare schemes
-            using natural language in English, Hindi, Marathi, and other supported
-            Indian languages.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-surface/90 sm:text-lg">
+            Find scholarships, financial assistance, and public welfare opportunities
+            using the language you&apos;re most comfortable with.
           </p>
 
-          <div className="mt-8">
+          <div className="mt-8 max-w-2xl text-text-primary">
             <SearchBar
               query={query}
               language={language}
@@ -52,9 +64,9 @@ export function Hero() {
             />
           </div>
 
-          <p className="mt-3 text-xs text-text-secondary">
-            Supports multilingual search queries across 23 languages. Interface labels
-            are currently in English.
+          <p className="mt-3 text-xs text-surface/75">
+            Supports semantic queries in English, हिन्दी, मराठी, বাংলা, தமிழ், and 18+
+            Indian languages. Interface labels are in English.
           </p>
         </motion.div>
       </div>

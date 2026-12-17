@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { UI_TRANSITION_FAST } from "../../animations/motion/transitions";
+import { getSchemeImage } from "../../utils/schemeImages";
 
 export interface SchemeCardProps {
   id: number;
@@ -21,15 +22,34 @@ export function SchemeCard({
   officialUrl,
   similarityScore,
 }: SchemeCardProps) {
+  const image = getSchemeImage(categoryName, name);
+
   return (
     <motion.article
-      initial={{ opacity: 0, y: 6 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={UI_TRANSITION_FAST}
-      className="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-5 transition-colors hover:border-navy-primary/35"
+      className="group flex flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-colors hover:border-navy-primary/40"
     >
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <Link to={`/schemes/${id}`} className="relative block aspect-video overflow-hidden bg-surface-secondary">
+        <img
+          src={image.src}
+          alt={image.alt}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+        {typeof similarityScore === "number" ? (
+          <span
+            className="absolute top-3 right-3 rounded-full bg-surface/95 px-2.5 py-1 text-xs font-semibold text-indian-green shadow-xs"
+            title="Semantic similarity score (does not indicate eligibility)"
+          >
+            Relevance: {(similarityScore * 100).toFixed(0)}%
+          </span>
+        ) : null}
+      </Link>
+
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div>
           <div className="flex flex-wrap items-center gap-2">
             {categoryName ? (
               <span className="rounded-full bg-surface-secondary px-2.5 py-0.5 text-xs font-medium text-navy-primary">
@@ -43,47 +63,38 @@ export function SchemeCard({
             ) : null}
           </div>
 
-          {typeof similarityScore === "number" ? (
-            <span
-              className="rounded-full bg-indian-green/10 px-2.5 py-0.5 text-xs font-semibold text-indian-green"
-              title="Semantic similarity score (does not indicate eligibility)"
-            >
-              Relevance: {(similarityScore * 100).toFixed(0)}%
-            </span>
-          ) : null}
+          <h3 className="mt-3 text-lg font-bold leading-snug text-navy-primary">
+            <Link to={`/schemes/${id}`} className="hover:underline">
+              {name}
+            </Link>
+          </h3>
+
+          <p className="mt-2 line-clamp-3 text-sm text-text-secondary">
+            {description?.trim() || "Official scheme summary is available on the detail page."}
+          </p>
         </div>
 
-        <h3 className="mt-3 text-lg font-semibold leading-snug text-navy-primary">
-          <Link to={`/schemes/${id}`} className="hover:underline">
-            {name}
-          </Link>
-        </h3>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
+          {officialUrl ? (
+            <a
+              href={officialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium text-text-secondary hover:text-navy-primary hover:underline"
+            >
+              Official portal ↗
+            </a>
+          ) : (
+            <span className="text-xs text-text-secondary">Official link not listed</span>
+          )}
 
-        <p className="mt-2 line-clamp-3 text-sm text-text-secondary">
-          {description?.trim() || "Official scheme summary is available on the detail page."}
-        </p>
-      </div>
-
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
-        {officialUrl ? (
-          <a
-            href={officialUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium text-text-secondary hover:text-navy-primary hover:underline"
+          <Link
+            to={`/schemes/${id}`}
+            className="inline-flex items-center rounded-lg bg-navy-primary px-3.5 py-1.5 text-xs font-semibold text-surface transition-colors hover:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-primary"
           >
-            Official portal ↗
-          </a>
-        ) : (
-          <span className="text-xs text-text-secondary">Official link not listed</span>
-        )}
-
-        <Link
-          to={`/schemes/${id}`}
-          className="inline-flex items-center rounded-lg bg-navy-primary px-3.5 py-1.5 text-xs font-semibold text-surface transition-colors hover:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-primary"
-        >
-          View details
-        </Link>
+            View details →
+          </Link>
+        </div>
       </div>
     </motion.article>
   );

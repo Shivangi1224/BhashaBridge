@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { PageBanner } from "../components/layout/PageBanner";
 import { SchemeResults } from "../components/schemes/SchemeResults";
 import { SearchBar } from "../components/search/SearchBar";
 import { SearchFilters } from "../components/search/SearchFilters";
@@ -63,18 +64,18 @@ export function SearchPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="max-w-3xl">
-        <h1 className="text-2xl font-bold tracking-tight text-navy-primary sm:text-3xl">
-          Multilingual Semantic Search
-        </h1>
-        <p className="mt-2 text-sm text-text-secondary sm:text-base">
-          Describe what you need in any supported Indian language. Queries are
-          processed by the backend Param 2 semantic search service.
-        </p>
-      </div>
+    <div>
+      <PageBanner
+        title="Multilingual Semantic Search"
+        subtitle="Describe what you need in any supported Indian language. Queries are processed by the backend Param 2 semantic search service."
+        breadcrumbs={[
+          { label: "Home", to: "/" },
+          { label: "Search" },
+        ]}
+      />
 
-      <div className="mt-6 space-y-4">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="space-y-4">
         <SearchBar
           query={draftQuery}
           language={draftLanguage}
@@ -144,6 +145,7 @@ export function SearchPage() {
             ) : null}
           </>
         )}
+        </div>
       </div>
     </div>
   );

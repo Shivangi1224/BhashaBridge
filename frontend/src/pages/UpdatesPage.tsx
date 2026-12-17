@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import { PageBanner } from "../components/layout/PageBanner";
 import { LatestUpdates } from "../components/updates/LatestUpdates";
 import { useUpdates } from "../hooks/useUpdates";
 
@@ -17,18 +18,18 @@ export function UpdatesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-navy-primary sm:text-3xl">
-          Verified Government Updates
-        </h1>
-        <p className="mt-2 text-sm text-text-secondary sm:text-base">
-          Official announcements and policy updates verified against government
-          publications such as PIB and myScheme.
-        </p>
-      </div>
+    <div>
+      <PageBanner
+        title="Verified Government Updates"
+        subtitle="Official announcements and policy updates verified against government publications such as PIB and myScheme."
+        breadcrumbs={[
+          { label: "Home", to: "/" },
+          { label: "Updates" },
+        ]}
+      />
 
-      <div className="mt-8">
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+        <div>
         <LatestUpdates page={currentPage} pageSize={10} />
       </div>
 
@@ -61,6 +62,7 @@ export function UpdatesPage() {
           </button>
         </nav>
       ) : null}
+      </div>
     </div>
   );
 }

@@ -1,18 +1,19 @@
+import { PageBanner } from "../components/layout/PageBanner";
 import { SEARCH_LANGUAGES } from "../utils/languages";
 
 export function AboutPage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6">
-      <section>
-        <h1 className="text-2xl font-bold tracking-tight text-navy-primary sm:text-3xl">
-          About BhashaBridge
-        </h1>
-        <p className="mt-3 text-base text-text-secondary">
-          BhashaBridge is a multilingual Indian government scheme discovery platform
-          built to help citizens find relevant public welfare information across
-          language barriers.
-        </p>
-      </section>
+    <div>
+      <PageBanner
+        title="About BhashaBridge"
+        subtitle="A multilingual Indian government scheme discovery platform built to help citizens find public welfare opportunities across language barriers."
+        breadcrumbs={[
+          { label: "Home", to: "/" },
+          { label: "About" },
+        ]}
+      />
+
+      <div className="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6">
 
       <section className="rounded-2xl border border-border-subtle bg-surface-secondary p-6">
         <h2 className="text-lg font-semibold text-navy-primary">
@@ -57,6 +58,7 @@ export function AboutPage() {
         verify eligibility, required documents, and deadlines on official portals
         before applying.
       </section>
+      </div>
     </div>
   );
 }

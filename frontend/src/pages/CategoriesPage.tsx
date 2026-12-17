@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import { PageBanner } from "../components/layout/PageBanner";
 import { SchemeResults } from "../components/schemes/SchemeResults";
 import { BrowseFilters } from "../components/search/SearchFilters";
 import { ErrorState } from "../components/ui/ErrorState";
@@ -49,17 +50,18 @@ export function CategoriesPage() {
   const totalPages = schemesData?.total_pages ?? 0;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-navy-primary sm:text-3xl">
-          Browse Schemes & Categories
-        </h1>
-        <p className="mt-2 text-sm text-text-secondary sm:text-base">
-          Filter verified government schemes by category or state jurisdiction.
-        </p>
-      </div>
+    <div>
+      <PageBanner
+        title="Browse Schemes & Categories"
+        subtitle="Filter verified government schemes by category or state jurisdiction."
+        breadcrumbs={[
+          { label: "Home", to: "/" },
+          { label: "Categories" },
+        ]}
+      />
 
-      <div className="mt-6">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div>
         {categoriesError ? (
           <ErrorState
             title="Unable to load category filters"
@@ -117,6 +119,7 @@ export function CategoriesPage() {
           </button>
         </nav>
       ) : null}
+      </div>
     </div>
   );
 }
