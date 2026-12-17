@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     PARAM_EMBEDDING_DIMENSIONS: int = Field(default=2048, gt=0)
     PARAM_TIMEOUT_SECONDS: float = Field(default=30.0, gt=0)
 
-    FRONTEND_ORIGIN: str = "http://localhost:5173"
+    FRONTEND_ORIGIN: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     model_config = SettingsConfigDict(
         env_file=".env",

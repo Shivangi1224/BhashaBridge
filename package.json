@@ -1,0 +1,10 @@
+{
+  "name": "bhashabridge",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "all": "node scripts/dev-all.mjs",
+    "build:frontend": "npm --prefix frontend run build",
+    "test:backend": "node -e \"const { execSync } = require('child_process'); const py = process.platform === 'win32' ? 'venv\\\\Scripts\\\\pytest.exe' : 'venv/bin/pytest'; execSync(py + ' -v', { cwd: 'backend', stdio: 'inherit' });\""
+  }
+}
