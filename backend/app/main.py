@@ -46,12 +46,18 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    allowed_origins = [
+        origin.strip()
+        for origin in settings.FRONTEND_ORIGIN.split(",")
+        if origin.strip()
+    ]
+
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=[settings.FRONTEND_ORIGIN],
+        allow_origins=allowed_origins,
         allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "Authorization"],
     )
 
     @application.exception_handler(SQLAlchemyError)

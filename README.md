@@ -582,15 +582,65 @@ Run:
 uvicorn app.main:app --reload
 ```
 
-The backend should start locally.
-
-If the application uses FastAPI's default documentation configuration, the interactive API documentation will be available at:
+Interactive API documentation is available at:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-> Note: These setup instructions assume the proposed project structure and corresponding configuration files have been implemented.
+### 7. Data Ingestion & Embedding Indexing
+
+Ingest verified government scheme records and generate Param 2 embeddings:
+
+```bash
+cd backend
+python -m scripts.ingest_data data/verified_schemes.json
+python -m scripts.index_schemes
+```
+
+### 8. Testing & Evaluation Commands
+
+**Frontend (TypeScript + Production Build):**
+
+```bash
+cd frontend
+npm run build
+```
+
+**Backend (pytest against isolated `bhashabridge_test` PostgreSQL DB):**
+
+```bash
+cd backend
+pytest -v
+```
+
+**Multilingual Search Evaluation (requires live Param 2 credentials + indexed schemes):**
+
+```bash
+cd backend
+python -m scripts.evaluate_search
+```
+
+### 9. Docker Compose (Optional Local Container Stack)
+
+```bash
+docker compose up --build
+```
+
+- PostgreSQL + `pgvector`: `localhost:5432`
+- FastAPI Backend: `http://localhost:8000`
+- React Frontend (Nginx): `http://localhost:5173`
+
+### 10. Deployment Preparation (Vercel + Render)
+
+- **Frontend (`frontend/vercel.json`)**: Configured with SPA fallback rewrites for Vercel. Set `VITE_API_BASE_URL` in Vercel to your deployed backend URL (e.g., `https://your-api.onrender.com/api/v1`).
+- **Backend (`render.yaml`)**: Configured for Render Web Service (`alembic upgrade head` pre-deploy, `/api/v1/health` health check). Set `DATABASE_URL` (managed PostgreSQL with `pgvector`), `PARAM_API_KEY`, `PARAM_API_URL`, `PARAM_MODEL`, and `FRONTEND_ORIGIN` in Render environment variables.
+
+### 11. Known Limitations
+
+- The initial verified dataset contains 3 Central Government schemes (`PM-KISAN`, `AB-PMJAY`, `PMMY`) and 1 verified PIB update; additional schemes (such as scholarships) require ingesting verified records via `scripts/ingest_data.py`.
+- Interface navigation labels are currently in English while search queries support 23 languages (English + 22 scheduled Indian languages).
+- Semantic similarity scores measure conceptual relevance and **do not** determine scheme eligibility.
 
 ---
 
@@ -614,37 +664,37 @@ The actual quality of results depends on scheme coverage, language support, and 
 
 ### Phase 1: Core Platform
 
-- [ ] Build responsive frontend interface
-- [ ] Set up FastAPI backend
-- [ ] Configure PostgreSQL and pgvector
-- [ ] Integrate Param 2 Embedding API
-- [ ] Create scheme database schema
-- [ ] Implement semantic search endpoint
-- [ ] Display ranked search results
+- [x] Build responsive frontend interface
+- [x] Set up FastAPI backend
+- [x] Configure PostgreSQL and pgvector
+- [x] Integrate Param 2 Embedding API
+- [x] Create scheme database schema
+- [x] Implement semantic search endpoint
+- [x] Display ranked search results
 
 ### Phase 2: Better Discovery
 
-- [ ] Expand supported Indian languages
-- [ ] Add scheme category filters
-- [ ] Add state-based filtering
-- [ ] Add detailed scheme pages
-- [ ] Improve multilingual search evaluation
-- [ ] Add verified official application links
+- [x] Expand supported Indian languages
+- [x] Add scheme category filters
+- [x] Add state-based filtering
+- [x] Add detailed scheme pages
+- [x] Improve multilingual search evaluation
+- [x] Add verified official application links
 
 ### Phase 3: Intelligent Assistance
 
 - [ ] Introduce eligibility-based filters
 - [ ] Improve search relevance and ranking
 - [ ] Add location-based scheme discovery
-- [ ] Implement government announcement monitoring
+- [x] Implement government announcement monitoring
 - [ ] Introduce scheme comparison functionality
-- [ ] Improve accessibility and mobile usability
+- [x] Improve accessibility and mobile usability
 
 ### Phase 4: Scalability and Deployment
 
-- [ ] Containerize application using Docker
-- [ ] Configure automated testing
-- [ ] Set up GitHub Actions CI
+- [x] Containerize application using Docker
+- [x] Configure automated testing
+- [x] Set up GitHub Actions CI
 - [ ] Deploy frontend
 - [ ] Deploy backend
 - [ ] Monitor API performance

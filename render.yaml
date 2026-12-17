@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: bhashabridge-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    preDeployCommand: alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: PARAM_API_KEY
+        sync: false
+      - key: PARAM_API_URL
+        sync: false
+      - key: PARAM_MODEL
+        sync: false
+      - key: PARAM_EMBEDDING_DIMENSIONS
+        value: "2048"
+      - key: FRONTEND_ORIGIN
+        sync: false
