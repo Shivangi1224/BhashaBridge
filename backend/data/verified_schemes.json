@@ -1,0 +1,143 @@
+{
+  "data_sources": [
+    {
+      "source_name": "myScheme Portal",
+      "source_url": "https://www.myscheme.gov.in/",
+      "source_type": "official_portal",
+      "last_checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "source_name": "Press Information Bureau (PIB)",
+      "source_url": "https://pib.gov.in/",
+      "source_type": "press_release",
+      "last_checked_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Agriculture, Rural & Environment",
+      "slug": "agriculture-rural-environment",
+      "description": "Central and state schemes supporting farmers, landholders, and rural livelihoods."
+    },
+    {
+      "name": "Health & Wellness",
+      "slug": "health-wellness",
+      "description": "Public health assurance, hospitalization coverage, and medical welfare schemes."
+    },
+    {
+      "name": "Business & Entrepreneurship",
+      "slug": "business-entrepreneurship",
+      "description": "Micro-credit, collateral-free loans, and support for small and micro enterprises."
+    }
+  ],
+  "schemes": [
+    {
+      "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      "slug": "pm-kisan",
+      "description": "A Central Sector Scheme providing direct financial income support to all landholding farmer families across India to help meet agricultural input and domestic needs.",
+      "category_slug": "agriculture-rural-environment",
+      "target_beneficiaries": [
+        "Landholding farmer families with cultivable land"
+      ],
+      "eligibility_criteria": [
+        "Landholding farmer families with cultivable land recorded in their names in official State/UT land records.",
+        "Excludes institutional landholders, serving or retired government officers/employees (excluding MTS/Class IV/Group D), income tax payers from the last assessment year, constitutional post holders, and high-value pensioners drawing Rs. 10,000 or more per month."
+      ],
+      "benefits": [
+        "Rs. 6,000 per year financial assistance.",
+        "Disbursed in three equal installments of Rs. 2,000 every four months via Direct Benefit Transfer (DBT) into Aadhaar-seeded bank accounts."
+      ],
+      "application_process": [
+        "Self-registration via the PM-KISAN portal (pmkisan.gov.in) under Farmers Corner.",
+        "Registration through Common Service Centres (CSCs) or designated local revenue/agriculture officials."
+      ],
+      "required_documents": [
+        "Aadhaar Number",
+        "Land Ownership / Cultivable Land Records (e.g., Khatauni)",
+        "Aadhaar-seeded Bank Account Details",
+        "Active Mobile Number"
+      ],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pm-kisan",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+      "slug": "ab-pmjay",
+      "description": "A national public health assurance scheme providing cashless secondary and tertiary care hospitalization coverage to vulnerable and low-income families across empanelled public and private hospitals.",
+      "category_slug": "health-wellness",
+      "target_beneficiaries": [
+        "Deprived rural households (SECC 2011)",
+        "Identified urban occupational worker families (SECC 2011)",
+        "Senior citizens aged 70 years and above"
+      ],
+      "eligibility_criteria": [
+        "Rural families meeting SECC 2011 deprivation criteria (e.g., kucha one-room dwelling, no adult aged 16-59, SC/ST households, or landless manual casual labor households).",
+        "Urban workers in eligible occupational categories (e.g., street vendors, domestic workers, construction workers, sanitation workers, artisans, transport workers).",
+        "Senior citizens aged 70 years and above irrespective of socioeconomic income status."
+      ],
+      "benefits": [
+        "Health insurance coverage of Rs. 5,00,000 per family per year for secondary and tertiary care hospitalization.",
+        "Cashless and paperless access across empanelled public and private hospitals nationwide.",
+        "No restrictions on family size, age, or gender."
+      ],
+      "application_process": [
+        "Check eligibility on myscheme.gov.in or the PM-JAY Beneficiary Portal (beneficiary.nha.gov.in) using mobile number, Aadhaar, or Ration Card.",
+        "Complete Aadhaar/e-KYC verification to generate an Ayushman Card for cashless hospital treatment."
+      ],
+      "required_documents": [
+        "Aadhaar Card",
+        "Ration Card or SECC/Family ID",
+        "Active Mobile Number"
+      ],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/ab-pmjay",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "name": "Pradhan Mantri Mudra Yojana (PMMY)",
+      "slug": "pmmy",
+      "description": "A Government of India scheme providing formal, collateral-free micro-credit to non-corporate, non-farm small and micro enterprises engaged in manufacturing, processing, trading, services, and allied agricultural activities.",
+      "category_slug": "business-entrepreneurship",
+      "target_beneficiaries": [
+        "Small and micro enterprises",
+        "Individual entrepreneurs",
+        "Proprietary concerns and partnership firms"
+      ],
+      "eligibility_criteria": [
+        "Non-corporate, non-farm small/micro enterprises in manufacturing, processing, trading, service sectors, or allied agricultural activities.",
+        "Applicant must not be a defaulter with any bank or financial institution."
+      ],
+      "benefits": [
+        "Collateral-free loans across four categories: Shishu (up to Rs. 50,000), Kishore (Rs. 50,001 to Rs. 5 lakh), Tarun (Rs. 5,00,001 to Rs. 10 lakh), and Tarun Plus (Rs. 10,00,001 to Rs. 20 lakh).",
+        "Available as term loans, overdraft facilities, working capital, or equipment finance via Mudra Card."
+      ],
+      "application_process": [
+        "Apply through public/private sector banks, regional rural banks, microfinance institutions, NBFCs, or the JanSamarth portal."
+      ],
+      "required_documents": [
+        "Identity Proof (Aadhaar / Voter ID / PAN)",
+        "Address Proof",
+        "Business Registration / Activity Proof",
+        "Bank Statements"
+      ],
+      "state": "Central",
+      "official_url": "https://www.myscheme.gov.in/schemes/pmmy",
+      "source_url": "https://www.myscheme.gov.in/",
+      "last_verified_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "government_updates": [
+    {
+      "title": "PM-KISAN 24th Instalment Released and Scheme Continuation Approved (2026-27 to 2030-31)",
+      "description": "The 24th instalment of PM-KISAN transferred over Rs. 18,690 crore directly to more than 9.34 crore eligible farmers via DBT, and the Union Cabinet approved continuation of PM-KISAN for 2026-27 to 2030-31.",
+      "source_url": "https://pib.gov.in/",
+      "data_source_url": "https://pib.gov.in/",
+      "scheme_slug": "pm-kisan",
+      "published_at": "2026-10-30T00:00:00Z",
+      "verified_at": "2026-12-17T00:00:00Z"
+    }
+  ]
+}
